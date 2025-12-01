@@ -46,6 +46,12 @@
         <slf4j.version>2.0.4</slf4j.version>
         <spring-version>4.0.0.RELEASE</spring-version>
         <xsoup.version>0.3.5</xsoup.version>
+
+        <updatePolicy.snapshot>daily</updatePolicy.snapshot>
+        <snapshot.repo.url>https://nexus.adaptris.net/nexus/content/repositories/snapshots</snapshot.repo.url>
+        <release.repo.url>https://nexus.adaptris.net/nexus/content/repositories/releases</release.repo.url>
+        <public.repo.url>https://nexus.adaptris.net/nexus/content/groups/public</public.repo.url>
+        <private.repo.url>https://nexus.adaptris.net/nexus/content/groups/private</private.repo.url>
     </properties>
     <artifactId>webmagic</artifactId>
     <name>webmagic</name>
@@ -275,7 +281,70 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
+    <repositories>
+        <repository>
+            <id>Adaptris-public</id>
+            <url>${public.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>Adaptris-private</id>
+            <url>${private.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>adaptris-snapshots</id>
+            <url>${snapshot.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>github-graalvm</id>
+            <url>https://maven.pkg.github.com/graalvm/graaljs</url>
+        </repository>
+    </repositories>
+    <distributionManagement>
+        <repository>
+            <id>adaptris-releases</id>
+            <url>${release.repo.url}</url>
+            <layout>default</layout>
+            <uniqueVersion>false</uniqueVersion>
+        </repository>
+        <snapshotRepository>
+            <id>adaptris-snapshots</id>
+            <url>${snapshot.repo.url}</url>
+            <layout>default</layout>
+            <uniqueVersion>false</uniqueVersion>
+        </snapshotRepository>
+    </distributionManagement>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>Adaptris-public</id>
+            <url>${public.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </pluginRepository>
+        <pluginRepository>
+            <id>Adaptris-private</id>
+            <url>${private.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </pluginRepository>
+        <pluginRepository>
+            <id>Adaptris-snapshots</id>
+            <url>${snapshot.repo.url}</url>
+            <snapshots>
+                <updatePolicy>${updatePolicy.snapshot}</updatePolicy>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
     <build>
         <plugins>
             <plugin>
